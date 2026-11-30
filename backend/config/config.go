@@ -8,6 +8,7 @@ type Config struct {
 	Port             string `env:"PORT"`
 	FDC_BASE_URL     string `env:"FDC_BASE_URL"`
 	UPSTREAM_TIMEOUT int    `env:"UPSTREAM_TIMEOUT"`
+	API_KEY          string `env:"API_KEY"`
 }
 
 func LoadConfig() (*Config, error) {
