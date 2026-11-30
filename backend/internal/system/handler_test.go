@@ -1,4 +1,4 @@
-package handlers
+package system
 
 import (
 	"github.com/gin-gonic/gin"

@@ -23,7 +23,7 @@ func main() {
 	slog.Info("Starting http server on port", "port", port)
 
 	router := gin.Default()
-	v1.RegisterRoutes(router)
+	v1.RegisterRoutes(router, cfg)
 	err = http.ListenAndServe(port, router)
 	if err != nil {
 		slog.Error(err.Error())
