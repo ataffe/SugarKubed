@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
+	"strconv"
 )
 
 type Client struct {
@@ -23,7 +25,12 @@ func NewClient(baseUrl string, apiKey string) *Client {
 }
 
 func (c *Client) SearchFoodData(ctx context.Context, query string, pageSize int) (*FDAFoodDataSearchResponse, error) {
-	endpoint := fmt.Sprintf("%s?api_key=%s&query=%s", c.baseUrl, c.apiKey, query)
+	params := url.Values{}
+	params.Set("api_key", c.apiKey)
+	params.Set("query", query)
+	params.Set("pageSize", strconv.Itoa(pageSize))
+	
+	endpoint := fmt.Sprintf("%s?%s", c.baseUrl, params.Encode())
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, nil)
 	if err != nil {
